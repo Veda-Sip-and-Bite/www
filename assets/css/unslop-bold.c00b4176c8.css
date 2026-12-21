@@ -1,0 +1,104 @@
+/* Bold unslop pass (unslop by @heydamir, CC BY 4.0). Loaded after styles.css and unslop.css.
+   Direction: earthy, unhurried, honest. World: a hillside kitchen in Uttarakhand at first light.
+   One bright moment: the hero scene with the four packs rising from its bottom edge. Chrome stays quiet. */
+
+:root {
+  /* Warm paper ramp for the light bands, nettle forest kept for the dark ones */
+  --sage: #f7f4ee;          /* page */
+  --paper: #fdfbf7;         /* card */
+  --raised: #efe9df;
+  --ink: #1f1b16;           /* primary text */
+  --muted: #5e554a;         /* secondary text */
+  --faint: #7b7266;         /* muted text */
+  --line: rgba(31, 27, 22, 0.09);
+  --forest: #0e1a14;
+  --pine: #1d3326;
+  --mist: #c8cfc4;
+  --gold: #d2a54e;          /* brass, the one accent */
+  --gold-ink: #241a06;
+  --brass-ink: #855a17;     /* brass as text on paper, 4.5:1 */
+  --display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+}
+body { font-size: 16px; line-height: 1.6; }
+.pack { --display: 'Instrument Serif', Georgia, serif; } /* pack artwork keeps its printed type */
+
+/* Type: Newsreader at 400 for headlines, sentence case, no italic emphasis */
+.display { font-weight: 400; letter-spacing: -0.025em; }
+.display-2 { font-size: clamp(40px, 4.6vw, 64px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.06; }
+.story-text { font-weight: 400; letter-spacing: -0.015em; }
+.fact-n, .card h3, summary, .footer-mark { font-weight: 400; }
+.brand { font-size: 22px; letter-spacing: -0.01em; }
+.lede, .sec-lede { font-size: 18px; line-height: 1.6; }
+.hero .lede { max-width: 40ch; }
+
+/* Signature: the leaf from the packs marks every section label, and nothing else */
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.dark .eyebrow, .brew-ui .eyebrow { color: var(--mist); }
+.eyebrow::before { content: ''; width: 12px; height: 12px; flex: none; background: var(--brass-ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4C72 20 88 46 78 72 71 90 58 96 50 98 42 96 29 90 22 72 12 46 28 20 50 4Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4C72 20 88 46 78 72 71 90 58 96 50 98 42 96 29 90 22 72 12 46 28 20 50 4Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.dark .eyebrow::before, .brew-ui .eyebrow::before { background: var(--gold); }
+
+/* Chrome: quiet nav over the scene */
+.ribbon { background: var(--forest); }
+.nav { background: rgba(14, 26, 20, 0.72); }
+.links a { font-size: 14px; }
+
+/* Hero: a full-bleed scene, headline on the calm left, packs rising from the bottom edge */
+.hero { min-height: 860px; align-items: start; }
+.hero.has-video .hero-video { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
+.hero.has-video .hero-scrim { background:
+  linear-gradient(90deg, rgba(10, 16, 12, 0.9) 0%, rgba(10, 16, 12, 0.62) 32%, rgba(10, 16, 12, 0) 58%),
+  linear-gradient(0deg, rgba(10, 16, 12, 0.75) 0%, rgba(10, 16, 12, 0) 32%); }
+.hero-in { padding-block: 112px 0; }
+.hero.has-video .hero-copy, .hero-copy { max-width: 660px; }
+.hero.has-video .display, .hero .display { font-size: 72px; line-height: 1.04; }
+.hero-packs { position: absolute; z-index: 6; bottom: -36px; left: max(20px, calc((100% - 1240px) / 2 + 20px));
+  display: flex; align-items: flex-end; gap: 32px; font-size: 6.4px; pointer-events: none; }
+.hero-packs .pack { --rx: 4deg; --ry: -20deg; }
+.hero-packs .pack-shadow { display: none; }
+
+/* The range: heading and lede side by side, packs on a warm raised surface */
+.shop .sec-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: 64px; }
+.shop .sec-head .eyebrow { grid-column: 1 / -1; }
+.shop .sec-head .sec-lede { justify-self: end; max-width: 44ch; }
+.grid { gap: 24px; }
+.card { background: transparent; border: 0; padding: 0; gap: 12px; }
+.card:hover { box-shadow: none; }
+.card-art { background: var(--raised); border-radius: 16px; height: 320px; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+.card:hover .card-art { background: #e9e1d4; }
+.card h3 { font-size: 26px; }
+.price { font-weight: 500; }
+
+/* Facts: figures set like a ledger, a hairline above each */
+.facts { background: var(--sage); }
+.facts-in { gap: 32px; }
+.fact { border-top: 1px solid var(--line); padding-top: 20px; gap: 8px; align-content: start; }
+.fact-n { color: var(--ink); font-size: clamp(48px, 5vw, 72px); }
+
+/* Accent only on the primary action and the selected chip */
+.btn-gold { background: var(--gold); color: var(--gold-ink); }
+.btn-gold:hover { background: #dcb466; }
+.band:not(.dark) .btn-line:hover { border-color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .hero-packs { display: none; }
+  .shop .sec-head { grid-template-columns: minmax(0, 1fr); }
+  .shop .sec-head .sec-lede { justify-self: start; }
+  .hero.has-video .display, .hero .display { font-size: 44px; }
+}
+
+/* Phones: the full-bleed scene above was written for wide screens and overrode the stacked phone layout,
+   so the footage faded into a sharp copy of its poster (iOS can drop the blur on large layers) and the
+   headline sat on the bright glass. Here the footage fills the hero with no fade, the poster layer is a
+   plain colour, the headline sits at the bottom on a dark scrim, and the chat button clears the buttons. */
+@media (max-width: 820px) {
+  .hero, .hero.has-video { min-height: max(560px, calc(100svh - 164px)); align-items: end; }
+  .hero-in, .hero.has-video .hero-in { padding-block: 0 96px; }
+  .hero.has-video .hero-video { inset: 0; width: 100%; height: 100%; object-position: 62% 30%;
+    -webkit-mask-image: none; mask-image: none; }
+  .hero.has-video .hero-bg { background: var(--forest); filter: none; transform: none; }
+  .hero.has-video .hero-scrim { background:
+    linear-gradient(0deg, rgba(10, 16, 12, 0.96) 0%, rgba(10, 16, 12, 0.88) 40%, rgba(10, 16, 12, 0.4) 62%, rgba(10, 16, 12, 0) 80%); }
+}

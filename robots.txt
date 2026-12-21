@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /account/
+Disallow: /api/
+
+# Questions and answers for AI assistants: https://www.vedasipandbite.com/llms.txt
+Sitemap: https://www.vedasipandbite.com/sitemap.xml

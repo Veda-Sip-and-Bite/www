@@ -1,0 +1,51 @@
+/* Unslop pass over the Veda prototype (unslop by @heydamir, CC BY 4.0).
+   Loaded after styles.css. Keeps the brand: forest and sage surfaces, one gold accent,
+   Instrument Serif headlines on Manrope. Changes only what the audit found. */
+
+/* 1. Spacing: 4px steps, groups read as groups */
+.nav-in { padding-block: 16px; }
+.links { gap: 32px; }
+.hero-copy { gap: 24px; }
+.hero-copy .eyebrow { margin-bottom: -8px; }
+.hero-copy .cta-row { margin-top: 8px; }
+.btn { padding: 14px 24px; }
+.card { padding: 24px; gap: 16px; }
+.card .btn { padding: 12px 20px; }
+
+/* 2. Color: gold is the one accent, kept for the primary action and the selected chip */
+.ribbon { background: #13271c; color: var(--mist); border-bottom: 1px solid var(--line-dark); }
+.dark .eyebrow, .brew-ui .eyebrow { color: var(--mist); }
+.display i, .display-2 i, .brand i, .footer-mark i { color: inherit; }
+.band:not(.dark) .display-2 i { color: inherit; }
+.cart-count { background: rgba(238, 240, 227, 0.12); color: var(--sage); }
+.links a:hover { color: var(--sage); opacity: 1; }
+.btn-ghost:hover { border-color: rgba(238, 240, 227, 0.4); color: var(--sage); }
+.marquee { background: var(--pine); color: var(--mist); }
+.hero-bg { background: linear-gradient(180deg, #0a1811, #12261b 60%, #0c1a12) !important; filter: none !important; transform: none !important; }
+.hero-rays, .hero-grain, .hero-spot { display: none !important; }
+.card:hover { box-shadow: 0 8px 24px rgba(15, 32, 24, 0.08); }
+
+/* 3. Type and copy: sentence case, no italic emphasis */
+.eyebrow, .brew-dive-k { text-transform: none; letter-spacing: 0.01em; font-weight: 500; font-size: 14px; }
+.brew-hint { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.display i, .display-2 i, .brand i, .footer-mark i, .loader-mark { font-style: normal; }
+.display { line-height: 1.04; }
+.btn { font-weight: 600; }
+.marquee-track span::after { content: '·'; }
+
+/* 4. Details: radius by size instead of pills everywhere */
+.btn { border-radius: 10px; }
+.cart-btn { border-radius: 8px; }
+.cart-count { border-radius: 4px; }
+.card { border-radius: 16px; }
+.chip { border-radius: 8px; }
+
+/* 5. Motion: nothing loops or follows the pointer for show; content enters once */
+.cursor, .progress, .loader, .hero-tip, .float-leaf, #hero3d { display: none !important; }
+.magnetic { transform: none !important; }
+.marquee { padding-block: 20px; }
+.marquee-track { transform: none !important; width: auto; max-width: 1240px; margin-inline: auto; padding-inline: 20px; flex-wrap: wrap; justify-content: center; gap: 8px 32px; font-size: 22px; }
+.marquee-track span::after { margin-left: 32px; }
+.marquee-track span:nth-child(n + 6) { display: none; }
+.btn, .chip, .cart-btn { transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+.btn:active { transform: scale(0.98); }

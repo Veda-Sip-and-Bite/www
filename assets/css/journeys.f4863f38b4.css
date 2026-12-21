@@ -1,0 +1,60 @@
+/* Buyer journeys added to the unslopped prototype: review step, failed payment, confirmation,
+   tracking, order again, reviews and a not-found page. Same tokens as unslop-bold.css. */
+
+.co-progress { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; font-size: 13px; color: var(--faint); }
+.co-progress li { display: flex; align-items: center; gap: 8px; }
+.co-progress li + li::before { content: ''; width: 16px; height: 1px; background: var(--line); }
+.co-progress .is-on { color: var(--ink); font-weight: 600; }
+.co-progress .is-done { color: var(--muted); }
+
+.recap { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.recap li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: 15px; }
+.recap .swatch { width: 28px; height: 36px; }
+.muted { color: var(--faint); }
+.sum.muted { font-size: 14px; }
+.ship-to { display: grid; gap: 2px; padding: 12px 16px; border-radius: 10px; background: var(--raised); font-size: 15px; }
+.ship-to p { margin: 0; }
+
+.step-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.step-actions .btn { flex: 1 1 auto; }
+.link-btn { background: none; border: 0; padding: 4px 0; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { color: var(--ink); }
+
+.next-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.next-steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
+.next-steps b { font-weight: 500; color: var(--faint); font-size: 13px; padding-top: 2px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+.check input { margin-top: 3px; accent-color: var(--pine); }
+
+#cartWa { margin-top: 8px; }
+
+/* Track, review and not-found pages */
+.view { padding-block: 64px 112px; }
+.view-in { display: grid; gap: 20px; max-width: 720px; }
+.narrow-form { max-width: 480px; margin-top: 8px; }
+.field select, .field textarea { font: inherit; font-weight: 400; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #ffffff; color: var(--ink); width: 100%; min-width: 0; }
+.field textarea { resize: vertical; }
+.field input, .field select, .field textarea { border-radius: 10px; }
+.field select:focus, .field textarea:focus { border-color: var(--pine); outline: none; }
+.rating { border: 0; margin: 0; padding: 0; display: flex; gap: 8px; }
+.rating legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; padding: 0; }
+.rating label { position: relative; }
+.rating input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.rating span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--line); font-variant-numeric: tabular-nums; transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+.rating input:checked + span { background: var(--pine); border-color: var(--pine); color: var(--sage); }
+.rating input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.track-card { display: grid; gap: 16px; padding: 24px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); max-width: 560px; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline li { display: grid; gap: 2px; padding: 0 0 16px 28px; position: relative; font-size: 15px; color: var(--faint); }
+.timeline li::before { content: ''; position: absolute; left: 4px; top: 6px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); background: var(--paper); box-sizing: border-box; }
+.timeline li::after { content: ''; position: absolute; left: 8px; top: 18px; bottom: 0; width: 2px; background: var(--line); }
+.timeline li:last-child::after { display: none; }
+.timeline b { font-weight: 500; color: var(--muted); }
+.timeline .is-done::before { background: var(--pine); border-color: var(--pine); }
+.timeline .is-done b { color: var(--ink); }
+.timeline .is-on::before { border-color: var(--gold); }
+.timeline .is-on b { color: var(--ink); }
+
+/* The demo notice is information, not an alarm: a quiet raised surface instead of the old gold block */
+.demo-flag { background: var(--raised); color: var(--muted); border-radius: 10px; }
