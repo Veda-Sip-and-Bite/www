@@ -3,10 +3,18 @@
   'use strict';
   // Width of the desktop scrollbar, so full-width carousels match the visible page (CSS 100vw includes it).
   // A ResizeObserver reports the page width after the browser's own layout, so measuring costs nothing
-  // (reading clientWidth while the page is still loading forced a full extra layout).
+  // (reading clientWidth while the page is still loading forced a full extra layout). The value is set only
+  // on the two full-width rows that use it, and only when it changes: on the page root it restyled everything.
   var root = document.documentElement;
-  var setSbw = function (width) { root.style.setProperty('--sbw', Math.max(0, window.innerWidth - width) + 'px'); };
-  if ('ResizeObserver' in window) {
+  var rows = document.querySelectorAll('.watch-marquee, .review-marquee');
+  var sbw = 0;
+  var setSbw = function (width) {
+    var next = Math.max(0, Math.round(window.innerWidth - width));
+    if (next === sbw) return;
+    sbw = next;
+    rows.forEach(function (el) { el.style.setProperty('--sbw', next + 'px'); });
+  };
+  if (!rows.length) { /* no full-width rows on this page */ } else if ('ResizeObserver' in window) {
     new ResizeObserver(function (entries) { setSbw(entries[0].contentRect.width); }).observe(root);
   } else {
     window.addEventListener('load', function () { setSbw(root.clientWidth); });
