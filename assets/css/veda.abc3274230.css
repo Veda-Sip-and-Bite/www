@@ -409,8 +409,11 @@ p { margin: 0; text-wrap: pretty; }
 .post-in p { font-size: 18px; line-height: 1.75; }
 .account-in { display: grid; gap: 20px; max-width: 640px; }
 .account .field { display: grid; gap: 8px; font-weight: 600; }
-.account input[type=email] { font: inherit; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); min-height: 48px; background: var(--paper); }
+.account input[type=email], .account input[type=password] { font: inherit; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); min-height: 48px; background: var(--paper); }
 .account form { display: grid; gap: 14px; }
+.account .forgot { border-top: 1px solid var(--line); padding-top: 14px; }
+.account .forgot summary { cursor: pointer; font-weight: 600; min-height: 24px; }
+.account .forgot form { margin-top: 14px; }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--moss); color: var(--oat); padding-block: clamp(56px, 7vw, 96px) 40px; }
@@ -423,7 +426,7 @@ p { margin: 0; text-wrap: pretty; }
 .footer .disclaimer { grid-column: 1 / -1; max-width: 72ch; padding-top: 24px; border-top: 1px solid rgba(238, 240, 230, 0.16); }
 
 /* ---------- Phone: an order bar in the thumb zone, after the hero ----------
-   Shown by /assets/js/site.af23919625.js once the hero has scrolled away (works in every browser, including Safari). */
+   Shown by /assets/js/site.a1c1780f50.js once the hero has scrolled away (works in every browser, including Safari). */
 .dock { display: none; }
 @media (max-width: 760px) {
   .dock { display: flex; position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 60;
