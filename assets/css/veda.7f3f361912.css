@@ -465,7 +465,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ---------- Squircles on every rounded corner ----------
    Chrome and Edge draw them natively (corner-shape). Safari and Firefox get the same shape from
-   /assets/js/squircle.ab0c84f8a6.js, which clips each rounded element to a squircle path. Buttons and chips are
+   /assets/js/squircle.821b7ea1e6.js, which clips each rounded element to a squircle path. Buttons and chips are
    squircle rectangles (iOS-style), not pills, so the shape is visible. */
 .btn, .choice span, .cart-btn, .chip { border-radius: 16px; }
 .btn-sm { border-radius: 14px; }

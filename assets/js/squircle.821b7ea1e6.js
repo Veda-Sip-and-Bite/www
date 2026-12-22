@@ -24,6 +24,7 @@
   function draw(m) {
     var el = m.el, r = m.r, w = m.w, h = m.h;
     if (!r || !w || !h) return;
+    el.style.borderRadius = '0'; // the clip makes the corners; the round ones would show as a second curve inside the squircle
     if (el.dataset.sqSize === w + 'x' + h) return; // already drawn at this size
     el.dataset.sqSize = w + 'x' + h;
     var pts = points(w, h, r);
@@ -48,7 +49,10 @@
   function restroke(el) { var p = el.querySelector(':scope > svg.sq-border path'); if (p) p.setAttribute('stroke', liveBorder(el)); }
   var css = document.createElement('style'); css.textContent = '.sq-hide-border{border-color:transparent!important;transition:none!important}'; document.head.appendChild(css);
   var SEL = '.btn, .choice span, .cart-btn, .chip, .steps, .pro-badge, .tile, .tile-art, .result, .result-photo, .compare-frame, .brew-card, .review, .review-empty, .post-card, .contact-card, .clip-btn, .clip-dialog, .review-dialog, .pv-art, .story-photo, .page-photo, .faq-list details';
-  function batch(els) { els.map(measure).forEach(draw); }
+  function batch(els) {
+    els.forEach(function (el) { el.style.borderRadius = ''; }); // measure the stylesheet's radius, not the 0 set by draw
+    els.map(measure).forEach(draw);
+  }
   // Resizes redraw in one batch (the observer's first report for each element is skipped: it was just drawn).
   var ro = 'ResizeObserver' in window ? new ResizeObserver(function (entries) { batch(entries.map(function (e) { return e.target; }).filter(function (el) { return el.dataset.sqSize; })); }) : null;
   function start(el) { if (el.dataset.sqOn) return; el.dataset.sqOn = '1'; return el; }
