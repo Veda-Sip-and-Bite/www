@@ -47,7 +47,7 @@
   function liveBorder(el) { el.classList.remove('sq-hide-border'); var c = getComputedStyle(el).borderTopColor; el.classList.add('sq-hide-border'); return c; }
   function restroke(el) { var p = el.querySelector(':scope > svg.sq-border path'); if (p) p.setAttribute('stroke', liveBorder(el)); }
   var css = document.createElement('style'); css.textContent = '.sq-hide-border{border-color:transparent!important;transition:none!important}'; document.head.appendChild(css);
-  var SEL = '.btn, .choice span, .cart-btn, .chip, .steps, .pro-badge, .tile, .tile-art, .result, .result-photo, .compare-scroll, .brew-card, .review, .review-empty, .post-card, .contact-card, .clip-btn, .clip-dialog, .review-dialog, .pv-art, .story-photo, .page-photo, .faq-list details';
+  var SEL = '.btn, .choice span, .cart-btn, .chip, .steps, .pro-badge, .tile, .tile-art, .result, .result-photo, .compare-frame, .brew-card, .review, .review-empty, .post-card, .contact-card, .clip-btn, .clip-dialog, .review-dialog, .pv-art, .story-photo, .page-photo, .faq-list details';
   function batch(els) { els.map(measure).forEach(draw); }
   // Resizes redraw in one batch (the observer's first report for each element is skipped: it was just drawn).
   var ro = 'ResizeObserver' in window ? new ResizeObserver(function (entries) { batch(entries.map(function (e) { return e.target; }).filter(function (el) { return el.dataset.sqSize; })); }) : null;
