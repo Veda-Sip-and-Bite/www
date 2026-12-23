@@ -507,9 +507,9 @@ p { margin: 0; text-wrap: pretty; }
 .nettle-copy { display: grid; gap: 18px; justify-items: start; }
 .nettle-copy .sec-head { margin-bottom: 0; }
 .nettle-copy > p:not([class]) { font-size: 18px; max-width: 54ch; }
-.nettle-plate { position: relative; margin: 0; padding: clamp(20px, 3vw, 40px); background: var(--moss); border-radius: var(--r); overflow: hidden; }
-.nettle-plate img { width: min(100%, 380px); height: auto; margin-inline: auto; }
-.nettle-plate figcaption { margin-top: 18px; text-align: center; font: 500 13px/1.4 var(--mono); color: var(--mist); }
+.nettle-plate { position: relative; margin: 0; background: var(--moss); border-radius: var(--r); overflow: hidden; }
+.nettle-plate img { display: block; width: 100%; height: auto; }
+.nettle-plate figcaption { padding: 16px 20px 18px; text-align: center; font: 500 13px/1.4 var(--mono); color: var(--mist); }
 .nettle-points { list-style: none; margin: 0; padding: 0; display: grid; width: 100%; max-width: 54ch; }
 .nettle-points li { padding-block: 12px; border-top: 1px solid var(--line); }
 .nettle-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; width: 100%; margin: 8px 0 0; }
