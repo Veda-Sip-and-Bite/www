@@ -48,7 +48,7 @@
   function liveBorder(el) { el.classList.remove('sq-hide-border'); var c = getComputedStyle(el).borderTopColor; el.classList.add('sq-hide-border'); return c; }
   function restroke(el) { var p = el.querySelector(':scope > svg.sq-border path'); if (p) p.setAttribute('stroke', liveBorder(el)); }
   var css = document.createElement('style'); css.textContent = '.sq-hide-border{border-color:transparent!important;transition:none!important}'; document.head.appendChild(css);
-  var SEL = '.btn, .choice span, .cart-btn, .chip, .steps, .pro-badge, .tile, .tile-art, .result, .result-photo, .compare-frame, .brew-card, .review, .review-empty, .post-card, .contact-card, .clip-btn, .clip-dialog, .review-dialog, .pv-art, .story-photo, .page-photo, .faq-list details';
+  var SEL = '.btn, .choice span, .cart-btn, .chip, .steps, .pro-badge, .tile, .tile-art, .result, .result-photo, .compare-frame, .brew-card, .review, .review-empty, .post-card, .contact-card, .clip-btn, .clip-dialog, .review-dialog, .pv-art, .story-photo, .page-photo, .nettle-plate, .sting-card, .faq-list details';
   function batch(els) {
     els.forEach(function (el) { el.style.borderRadius = ''; }); // measure the stylesheet's radius, not the 0 set by draw
     els.map(measure).forEach(draw);

@@ -465,12 +465,12 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ---------- Squircles on every rounded corner ----------
    Chrome and Edge draw them natively (corner-shape). Safari and Firefox get the same shape from
-   /assets/js/squircle.821b7ea1e6.js, which clips each rounded element to a squircle path. Buttons and chips are
+   /assets/js/squircle.c083cb2b49.js, which clips each rounded element to a squircle path. Buttons and chips are
    squircle rectangles (iOS-style), not pills, so the shape is visible. */
 .btn, .choice span, .cart-btn, .chip { border-radius: 16px; }
 .btn-sm { border-radius: 14px; }
 .steps, .steps a, .pro-badge { border-radius: 14px; }
-.tile, .result, .compare-frame, .brew-card, .review, .review-empty, .post-card, .contact-card, .clip-btn, .clip-dialog, .review-dialog, .pv-art, .story-photo, .page-photo { border-radius: calc(var(--r) * 1.6); }
+.tile, .result, .compare-frame, .brew-card, .review, .review-empty, .post-card, .contact-card, .clip-btn, .clip-dialog, .review-dialog, .pv-art, .story-photo, .page-photo, .nettle-plate, .sting-card { border-radius: calc(var(--r) * 1.6); }
 .tile-art, .result-photo, .faq-list details { border-radius: 26px; }
 @supports (corner-shape: squircle) {
   *, *::before, *::after { corner-shape: squircle; }
@@ -501,3 +501,32 @@ p { margin: 0; text-wrap: pretty; }
 .grievance { margin-top: 40px; display: grid; gap: 8px; max-width: 60ch; }
 .grievance p { margin: 0; }
 @media (max-width: 520px) { .pinfo dl { grid-template-columns: minmax(0, 1fr); } .pinfo dt { margin-top: 6px; } }
+
+/* ---------- About nettle: the page and its short version on the home page ---------- */
+.nettle-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.nettle-copy { display: grid; gap: 18px; justify-items: start; }
+.nettle-copy .sec-head { margin-bottom: 0; }
+.nettle-copy > p:not([class]) { font-size: 18px; max-width: 54ch; }
+.nettle-plate { position: relative; margin: 0; padding: clamp(20px, 3vw, 40px); background: var(--moss); border-radius: var(--r); overflow: hidden; }
+.nettle-plate img { width: min(100%, 380px); height: auto; margin-inline: auto; }
+.nettle-plate figcaption { margin-top: 18px; text-align: center; font: 500 13px/1.4 var(--mono); color: var(--mist); }
+.nettle-points { list-style: none; margin: 0; padding: 0; display: grid; width: 100%; max-width: 54ch; }
+.nettle-points li { padding-block: 12px; border-top: 1px solid var(--line); }
+.nettle-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; width: 100%; margin: 8px 0 0; }
+.nettle-facts > div { padding-block: 14px; border-top: 1px solid var(--line-strong); }
+.nettle-facts dt { font-size: 14px; color: var(--muted); }
+.nettle-facts dd { margin: 0; font: 400 clamp(22px, 2vw, 28px)/1.2 var(--display); }
+.nettle-facts dd span { display: block; margin-top: 4px; font: 400 14px/1.4 var(--body); color: var(--muted); }
+.nettle-sage { background: var(--sage); }
+.sting-card { margin: 0; padding: clamp(20px, 3vw, 36px); background: var(--paper); border-radius: var(--r); }
+.sting-card svg { width: min(100%, 440px); height: auto; margin-inline: auto; }
+.sting-card figcaption { text-align: center; margin-top: 12px; }
+.sting-card text { font: 500 17px var(--body); fill: var(--ink); }
+.sting-card .skin { fill: var(--sage-deep); }
+.sting-card .hair { fill: #fff; stroke: var(--pine); stroke-width: 2.5; stroke-linejoin: round; }
+.sting-card .fluid { fill: var(--honey); opacity: 0.55; }
+.sting-card .snap { stroke: var(--brass); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.sting-card .lead { stroke: var(--line-strong); stroke-width: 1.5; }
+.nettle-cloth { display: grid; gap: 24px; }
+.nettle-cloth .lede { color: var(--mist); }
+@media (max-width: 760px) { .nettle-split.flip .story-photo { order: 1; } }
